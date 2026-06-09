@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>教师作业批改助手</title>
+<link rel="stylesheet" href="/style.css" />
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>📝 教师作业批改助手</h1>
+  <p class="sub">支持语文 / 数学 / 英语作业批改与学情分析 · 文字 / Word / PDF / 图片均可</p>
+</header>
+
+<main>
+  <section class="panel">
+    <div class="row">
+      <label>选择学科
+        <select id="subject"></select>
+      </label>
+      <label>选择批改模型
+        <select id="model"></select>
+      </label>
+    </div>
+
+    <label class="block">粘贴作业文字（可选）
+      <textarea id="text" rows="8" placeholder="在此粘贴作业内容，或在下方上传文件…"></textarea>
+    </label>
+
+    <label class="block">上传作业文件（可选：Word / PDF / txt / 图片）
+      <input type="file" id="file" accept=".docx,.pdf,.txt,.md,.png,.jpg,.jpeg,.gif,.webp" />
+    </label>
+
+    <button id="submit">开始批改</button>
+    <p class="hint">提示：数学题附上参考答案，批改更准确。</p>
+  </section>
+
+  <section class="panel result" id="resultPanel" hidden>
+    <div class="meta" id="resultMeta"></div>
+    <div class="markdown" id="result"></div>
+  </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
