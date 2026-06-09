@@ -13,7 +13,9 @@ from parsers import parse_upload
 app = FastAPI(title="教师作业批改助手")
 
 API_KEY = os.environ.get("ANTHROPIC_API_KEY")
-client = Anthropic(api_key=API_KEY) if API_KEY else None
+# 可选：第三方中转服务的接口地址；不设则走 Anthropic 官方
+BASE_URL = os.environ.get("ANTHROPIC_BASE_URL") or None
+client = Anthropic(api_key=API_KEY, base_url=BASE_URL) if API_KEY else None
 
 
 @app.get("/api/config")
